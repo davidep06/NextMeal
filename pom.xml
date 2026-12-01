@@ -15,6 +15,7 @@
         <javafx.version>21.0.2</javafx.version>
         <junit.version>5.10.2</junit.version>
         <sonar.organization>davidep06</sonar.organization>
+        <sonar.projectKey>davidep06_NextMeal</sonar.projectKey>
     </properties>
 
     <dependencies>
