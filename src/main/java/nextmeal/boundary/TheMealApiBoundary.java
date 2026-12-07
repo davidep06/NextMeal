@@ -1,0 +1,112 @@
+package nextmeal.boundary;
+
+import com.google.gson.JsonElement;
+import com.google.gson.JsonParseException;
+import com.google.gson.JsonParser;
+import nextmeal.bean.ProductBean;
+import nextmeal.bean.RecipeBean;
+import nextmeal.exception.RecipeApiException;
+
+import java.io.IOException;
+import java.net.URI;
+import java.net.URLEncoder;
+import java.net.http.HttpClient;
+import java.net.http.HttpRequest;
+import java.net.http.HttpResponse;
+import java.nio.charset.StandardCharsets;
+import java.time.Duration;
+import java.util.ArrayList;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+
+public class TheMealApiBoundary implements RecipeApiBoundary {
+
+    private static final String BASE_URL = "https://www.themealdb.com/api/json/v1/1/";
+    private static final Duration TIMEOUT = Duration.ofSeconds(5);
+    private final HttpClient client;
+
+    public TheMealApiBoundary() {
+        this.client = HttpClient.newHttpClient();
+    }
+
+    @Override
+    public List<RecipeBean> getRecipes(List<ProductBean> selectedProducts, List<ProductBean> pantryProducts) throws RecipeApiException {
+
+        Map<String, List<ProductBean>> usedByRecipe = new LinkedHashMap<>();
+
+        for (ProductBean product : pantryProducts) {
+            for (String name : fetchRecipeNames(product)) {
+                usedByRecipe.computeIfAbsent(name, key -> new ArrayList<>()).add(product);
+            }
+        }
+
+        List<RecipeBean> recipes = new ArrayList<>();
+
+        for (Map.Entry<String, List<ProductBean>> entry : usedByRecipe.entrySet()) {
+            if (usesAny(entry.getValue(), selectedProducts)) {
+                recipes.add(new RecipeBean(entry.getKey(), entry.getValue(), ""));
+            }
+        }
+
+        return recipes;
+    }
+
+    private String sendRequest(String url) throws RecipeApiException {
+
+        HttpRequest request = HttpRequest.newBuilder(URI.create(url)).timeout((TIMEOUT)).GET().build();
+
+        try {
+            HttpResponse<String> response = client.send(request, HttpResponse.BodyHandlers.ofString());
+            if (response.statusCode() != 200) {
+                throw new RecipeApiException("TheMealDB answered with statuts " + response.statusCode());
+            }
+            return response.body();
+        } catch (IOException e) {
+            throw new RecipeApiException("TheMealDB is not reachable", e);
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+            throw new RecipeApiException("The request to TheMealDB was interrupted", e);
+        }
+    }
+
+    private List<String> parseRecipeNames(String json) throws RecipeApiException {
+
+        List<String> names = new ArrayList<>();
+
+        try {
+            JsonElement meals = JsonParser.parseString(json).getAsJsonObject().get("meals");
+            if (meals == null || meals.isJsonNull()) {
+                return names;
+            }
+            for (JsonElement meal : meals.getAsJsonArray()) {
+                names.add(meal.getAsJsonObject().get("strMeal").getAsString());
+            }
+            return names;
+        } catch (JsonParseException | IllegalStateException e) {
+            throw new RecipeApiException("Unexpected answer from TheMealDB", e);
+        }
+    }
+
+    private List<String> fetchRecipeNames(ProductBean product) throws RecipeApiException {
+
+        String ingredient = URLEncoder.encode(product.getName(), StandardCharsets.UTF_8);
+        String body = sendRequest(BASE_URL + "filter.php?i=" + ingredient);
+        return parseRecipeNames(body);
+
+    }
+
+    private boolean usesAny(List<ProductBean> used, List<ProductBean> selected) {
+
+        for (ProductBean usedProduct : used) {
+            for (ProductBean selectedProduct : selected) {
+
+                if (usedProduct.getName().equalsIgnoreCase(selectedProduct.getName())) {
+                    return true;
+                }
+
+            }
+        }
+        return false;
+    }
+}
