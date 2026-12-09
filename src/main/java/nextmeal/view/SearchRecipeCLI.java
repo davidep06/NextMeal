@@ -1,0 +1,114 @@
+package nextmeal.view;
+
+import nextmeal.bean.PantryItemBean;
+import nextmeal.bean.ProductBean;
+import nextmeal.bean.RecipeBean;
+import nextmeal.bean.SearchResultBean;
+import nextmeal.controller.SearchRecipeController;
+import nextmeal.exception.InvalidInputException;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Scanner;
+
+public class SearchRecipeCLI {
+
+    private final SearchRecipeController controller;
+    private final Scanner scanner;
+
+    public SearchRecipeCLI(SearchRecipeController controller) {
+        this.controller = controller;
+        this.scanner = new Scanner(System.in);
+    }
+
+    private void showPantry(List<PantryItemBean> items) {
+
+        int count = 0;
+        for(PantryItemBean bean : items) {
+            count++;
+            String line = count + ". "
+                    + bean.getProduct().getName()
+                    + " - Quantity: "
+                    + bean.getQuantity()
+                    + " - Expires in "
+                    + bean.getDaysUntilExpiration()
+                    + " days ";
+            if(bean.isExpiringSoon()) {
+                line += " (Expiring soon!)";
+            }
+            System.out.println(line);
+        }
+
+    }
+
+    private List<ProductBean> askSelection(List<PantryItemBean> items) {
+
+        System.out.println("Choose the products that you want to use from your pantry: ");
+        showPantry(items);
+        System.out.println("\nChoose products (e.g. 1,3,4)");
+
+        String line = scanner.nextLine();
+        String[] pieces = line.split(",");
+
+        List<ProductBean> result = new ArrayList<>();
+        for (String piece : pieces) {
+            try {
+                int nr = Integer.parseInt(piece.trim());
+                if (nr > 0 && nr <= items.size()) {
+                    result.add(items.get(nr - 1).getProduct());
+                } else {
+                    System.out.println("Ignored, no product with number " + nr);
+                }
+            } catch (NumberFormatException e) {
+                System.out.println("Ignored, not a number: " + piece);
+            }
+        }
+
+        return result;
+
+    }
+
+    private void showResult(SearchResultBean result) {
+
+        if (!result.isApiAvailable()) {
+            System.out.println("Online recipes not available, showing only your personal ones");
+        }
+
+        if (result.getRecipes().isEmpty()) {
+            System.out.println("No recipes found");
+            return;
+        }
+
+        int count = 0;
+        for(RecipeBean recipe : result.getRecipes()) {
+            count++;
+            System.out.println(count + ". " + recipe.getName());
+            for(ProductBean product : recipe.getProducts()) {
+                System.out.println("\t- " + product.getName());
+            }
+        }
+
+    }
+
+    public void run() {
+
+        List<PantryItemBean> pantryItems = controller.getAvailablePantryItems();
+        if (pantryItems.isEmpty()) {
+            System.out.println("Pantry is empty!");
+            return;
+        }
+
+        boolean done = false;
+        while (!done) {
+            List<ProductBean> selectedProducts = askSelection(pantryItems);
+            try {
+                showResult(controller.search(selectedProducts));
+                done = true;
+            } catch (InvalidInputException e) {
+                System.out.println(e.getMessage());
+            }
+        }
+
+    }
+
+}
