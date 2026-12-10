@@ -10,4 +10,6 @@ public interface RecipeApiBoundary {
 
     public List<RecipeBean> getRecipes(List<ProductBean> selectedProducts,
                                        List<ProductBean> pantryProducts) throws RecipeApiException;
+
+    public RecipeBean getRecipeDetails(String recipeName) throws RecipeApiException;
 }

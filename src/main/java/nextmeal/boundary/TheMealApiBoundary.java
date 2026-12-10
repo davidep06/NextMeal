@@ -1,10 +1,12 @@
 package nextmeal.boundary;
 
 import com.google.gson.JsonElement;
+import com.google.gson.JsonObject;
 import com.google.gson.JsonParseException;
 import com.google.gson.JsonParser;
 import nextmeal.bean.ProductBean;
 import nextmeal.bean.RecipeBean;
+import nextmeal.common.RecipeSource;
 import nextmeal.exception.RecipeApiException;
 
 import java.io.IOException;
@@ -45,7 +47,7 @@ public class TheMealApiBoundary implements RecipeApiBoundary {
 
         for (Map.Entry<String, List<ProductBean>> entry : usedByRecipe.entrySet()) {
             if (usesAny(entry.getValue(), selectedProducts)) {
-                recipes.add(new RecipeBean(entry.getKey(), entry.getValue(), ""));
+                recipes.add(new RecipeBean(entry.getKey(), entry.getValue(), "", RecipeSource.API));
             }
         }
 
@@ -109,4 +111,36 @@ public class TheMealApiBoundary implements RecipeApiBoundary {
         }
         return false;
     }
+
+    @Override
+    public RecipeBean getRecipeDetails(String recipeName) throws RecipeApiException {
+
+        String encodedName = URLEncoder.encode(recipeName, StandardCharsets.UTF_8);
+        String body = sendRequest(BASE_URL + "search.php?s=" + encodedName);
+        return parseRecipeDetails(body, recipeName);
+
+    }
+
+    private RecipeBean parseRecipeDetails(String json, String recipeName) throws RecipeApiException {
+
+        try {
+            JsonElement meals = JsonParser.parseString(json).getAsJsonObject().get("meals");
+            if (meals == null || meals.isJsonNull()) {
+                throw new RecipeApiException("Recipe not found on TheMealDB");
+            }
+
+            for (JsonElement element : meals.getAsJsonArray()) {
+                JsonObject meal = element.getAsJsonObject();
+                String name = meal.get("strMeal").getAsString();
+                if (name.equalsIgnoreCase(recipeName)) {
+                    String instructions = meal.get("strInstructions").getAsString();
+                    return new RecipeBean(name, new ArrayList<>(), instructions, RecipeSource.API);
+                }
+            }
+            throw new RecipeApiException("Recipe not found on TheMealDB");
+        } catch (JsonParseException | IllegalStateException e) {
+            throw new RecipeApiException("Unexpected answer from TheMealDB", e);
+        }
+    }
+
 }

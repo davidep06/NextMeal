@@ -52,7 +52,7 @@ public class SearchRecipeController {
             products.add(toBean(product));
         }
 
-        return new RecipeBean(recipe.getName(), products, recipe.getInstructions());
+        return new RecipeBean(recipe.getName(), products, recipe.getInstructions(), recipe.getSource());
     }
 
     private Recipe toRecipe(RecipeBean recipeBean) {
@@ -62,7 +62,7 @@ public class SearchRecipeController {
             products.add(productDAO.findOrCreate(productBean.getName(), productBean.getCategory()));
         }
 
-        return new Recipe(recipeBean.getName(), products, recipeBean.getInstructions());
+        return new Recipe(recipeBean.getName(), products, recipeBean.getInstructions(), recipeBean.getSource());
 
     }
 
