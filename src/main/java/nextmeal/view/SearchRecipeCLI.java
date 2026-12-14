@@ -17,9 +17,9 @@ public class SearchRecipeCLI {
     private final Scanner scanner;
     private final ViewRecipeDetailsCLI detailsCLI;
 
-    public SearchRecipeCLI(SearchRecipeController controller, ViewRecipeDetailsCLI detailsCLI) {
+    public SearchRecipeCLI(SearchRecipeController controller, Scanner scanner, ViewRecipeDetailsCLI detailsCLI) {
         this.controller = controller;
-        this.scanner = new Scanner(System.in);
+        this.scanner = scanner;
         this.detailsCLI = detailsCLI;
     }
 
@@ -43,13 +43,8 @@ public class SearchRecipeCLI {
 
     }
 
-    private List<ProductBean> askSelection(List<PantryItemBean> items) {
+    private List<ProductBean> parseSelection(String line, List<PantryItemBean> items) {
 
-        System.out.println("Choose the products that you want to use from your pantry: ");
-        showPantry(items);
-        System.out.println("\nChoose products (e.g. 1,3,4)");
-
-        String line = scanner.nextLine();
         String[] pieces = line.split(",");
 
         List<ProductBean> result = new ArrayList<>();
@@ -101,7 +96,7 @@ public class SearchRecipeCLI {
 
             try {
 
-                System.out.println("Type recipe number for details or 0 to exit");
+                System.out.println("Type recipe number for details or 0 to go back to the pantry");
 
                 String line = scanner.nextLine();
                 int nr = Integer.parseInt(line);
@@ -129,7 +124,7 @@ public class SearchRecipeCLI {
 
     private boolean askGoBack() {
         while (true) {
-            System.out.println("\nType 1 to go back to the recipes or 0 to exit");
+            System.out.println("\nType 1 to go back to the recipes or 0 to go back to the pantry");
             String line = scanner.nextLine().trim();
             if (line.equals("1")) {
                 return true;
@@ -149,13 +144,18 @@ public class SearchRecipeCLI {
             return;
         }
 
-        // richiedo la scelta finché non va bene
-        boolean done = false;
-        while (!done) {
-            List<ProductBean> selectedProducts = askSelection(pantryItems);
+        while (true) {
+            System.out.println("Choose the products that you want to use from your pantry: ");
+            showPantry(pantryItems);
+            System.out.println("\nChoose products (e.g. 1,3,4) or 0 to go back");
+
+            String line = scanner.nextLine().trim();
+            if (line.equals("0")) {
+                return;
+            }
+
             try {
-                browseRecipes(controller.search(selectedProducts));
-                done = true;
+                browseRecipes(controller.search(parseSelection(line, pantryItems)));
             } catch (InvalidInputException e) {
                 System.out.println(e.getMessage());
             }

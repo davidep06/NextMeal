@@ -6,8 +6,11 @@ import nextmeal.controller.ViewRecipeDetailsController;
 import nextmeal.dao.DAOFactory;
 import nextmeal.dao.DAOFactoryProvider;
 import nextmeal.dao.PersistenceMode;
+import nextmeal.view.MainMenuCLI;
 import nextmeal.view.SearchRecipeCLI;
 import nextmeal.view.ViewRecipeDetailsCLI;
+
+import java.util.Scanner;
 
 public class Main {
     public static void main(String[] args) {
@@ -15,14 +18,19 @@ public class Main {
         // la modalità la scelgo una volta sola, qui all'avvio
         DAOFactoryProvider.getInstance().initialize(PersistenceMode.DEMO);
         DAOFactory daoFactory = DAOFactoryProvider.getInstance().getDaoFactory();
-        TheMealApiBoundary apiBoundary = new TheMealApiBoundary();
 
+        Scanner scanner = new Scanner(System.in);
+
+        TheMealApiBoundary apiBoundary = new TheMealApiBoundary();
         SearchRecipeController controller = new SearchRecipeController(apiBoundary, daoFactory.getRecipeDAO(), daoFactory.getProductDAO(), daoFactory.getPantryItemDAO());
 
         ViewRecipeDetailsController detailsController = new ViewRecipeDetailsController(apiBoundary);
-        ViewRecipeDetailsCLI detailsCLI = new ViewRecipeDetailsCLI(detailsController);
 
-        SearchRecipeCLI searchRecipeCLI = new SearchRecipeCLI(controller, detailsCLI);
-        searchRecipeCLI.run();
+        ViewRecipeDetailsCLI detailsCLI = new ViewRecipeDetailsCLI(detailsController);
+        SearchRecipeCLI searchRecipeCLI = new SearchRecipeCLI(controller, scanner, detailsCLI);
+        MainMenuCLI mainMenuCLI = new MainMenuCLI(scanner, searchRecipeCLI);
+
+        mainMenuCLI.run();
+
     }
 }
