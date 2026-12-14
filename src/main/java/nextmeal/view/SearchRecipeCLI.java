@@ -15,10 +15,12 @@ public class SearchRecipeCLI {
 
     private final SearchRecipeController controller;
     private final Scanner scanner;
+    private final ViewRecipeDetailsCLI detailsCLI;
 
-    public SearchRecipeCLI(SearchRecipeController controller) {
+    public SearchRecipeCLI(SearchRecipeController controller, ViewRecipeDetailsCLI detailsCLI) {
         this.controller = controller;
         this.scanner = new Scanner(System.in);
+        this.detailsCLI = detailsCLI;
     }
 
     private void showPantry(List<PantryItemBean> items) {
@@ -90,6 +92,55 @@ public class SearchRecipeCLI {
 
     }
 
+    private void browseRecipes(SearchResultBean result) {
+
+        showResult(result);
+        if(result.getRecipes().isEmpty()) return;
+        boolean back = false;
+        while(!back) {
+
+            try {
+
+                System.out.println("Type recipe number for details or 0 to exit");
+
+                String line = scanner.nextLine();
+                int nr = Integer.parseInt(line);
+
+                if (nr == 0) {
+                    back = true;
+                } else if (nr > 0 && nr <= result.getRecipes().size()) {
+                    detailsCLI.show(result.getRecipes().get(nr - 1));
+                    if(askGoBack()) {
+                        showResult(result);
+                    }
+                    else {
+                        back = true;
+                    }
+                } else {
+                    System.out.println("No recipe with number " + nr);
+                }
+
+            } catch (NumberFormatException e) {
+                System.out.println("Not a number");
+            }
+        }
+
+    }
+
+    private boolean askGoBack() {
+        while (true) {
+            System.out.println("\nType 1 to go back to the recipes or 0 to exit");
+            String line = scanner.nextLine().trim();
+            if (line.equals("1")) {
+                return true;
+            }
+            if (line.equals("0")) {
+                return false;
+            }
+            System.out.println("Choose 1 or 0");
+        }
+    }
+
     public void run() {
 
         List<PantryItemBean> pantryItems = controller.getAvailablePantryItems();
@@ -103,7 +154,7 @@ public class SearchRecipeCLI {
         while (!done) {
             List<ProductBean> selectedProducts = askSelection(pantryItems);
             try {
-                showResult(controller.search(selectedProducts));
+                browseRecipes(controller.search(selectedProducts));
                 done = true;
             } catch (InvalidInputException e) {
                 System.out.println(e.getMessage());

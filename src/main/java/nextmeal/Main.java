@@ -2,10 +2,12 @@ package nextmeal;
 
 import nextmeal.boundary.TheMealApiBoundary;
 import nextmeal.controller.SearchRecipeController;
+import nextmeal.controller.ViewRecipeDetailsController;
 import nextmeal.dao.DAOFactory;
 import nextmeal.dao.DAOFactoryProvider;
 import nextmeal.dao.PersistenceMode;
 import nextmeal.view.SearchRecipeCLI;
+import nextmeal.view.ViewRecipeDetailsCLI;
 
 public class Main {
     public static void main(String[] args) {
@@ -17,7 +19,10 @@ public class Main {
 
         SearchRecipeController controller = new SearchRecipeController(apiBoundary, daoFactory.getRecipeDAO(), daoFactory.getProductDAO(), daoFactory.getPantryItemDAO());
 
-        SearchRecipeCLI searchRecipeCLI = new SearchRecipeCLI(controller);
+        ViewRecipeDetailsController detailsController = new ViewRecipeDetailsController(apiBoundary);
+        ViewRecipeDetailsCLI detailsCLI = new ViewRecipeDetailsCLI(detailsController);
+
+        SearchRecipeCLI searchRecipeCLI = new SearchRecipeCLI(controller, detailsCLI);
         searchRecipeCLI.run();
     }
 }
