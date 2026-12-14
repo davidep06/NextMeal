@@ -13,6 +13,7 @@ public class DemoDAOFactory implements DAOFactory {
 
     public DemoDAOFactory() {
 
+        // uso un solo dao dei prodotti per tutti, altrimenti avrei dei doppioni
         this.productDAO = new DemoProductDAO();
         this.pantryItemDAO = new DemoPantryItemsDAO(this.productDAO);
         this.recipeDAO = new DemoRecipeDAO(this.productDAO);

@@ -55,6 +55,7 @@ public class SearchRecipeController {
         return new RecipeBean(recipe.getName(), products, recipe.getInstructions(), recipe.getSource());
     }
 
+    // passo dal dao così lo stesso prodotto resta sempre lo stesso oggetto
     private Recipe toRecipe(RecipeBean recipeBean) {
 
         List<Product> products = new ArrayList<>();
@@ -86,6 +87,7 @@ public class SearchRecipeController {
         return beans;
     }
 
+    // metto prima le ricette che usano più cose in scadenza, a parità quelle che usano più cose che ho
     private List<Recipe> rankRecipes(List<Recipe> recipes, List<PantryItem> availableItems) {
 
         List<Recipe> ranked = new ArrayList<>(recipes);
@@ -135,6 +137,7 @@ public class SearchRecipeController {
         }
 
         boolean apiAvailable = true;
+        // se l'api non risponde vado avanti solo con le ricette personali
         try {
             for (RecipeBean bean : apiBoundary.getRecipes(selectedProducts, pantryProducts)) {
                 candidates.add(toRecipe(bean));

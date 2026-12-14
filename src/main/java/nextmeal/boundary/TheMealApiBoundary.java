@@ -35,6 +35,7 @@ public class TheMealApiBoundary implements RecipeApiBoundary {
     @Override
     public List<RecipeBean> getRecipes(List<ProductBean> selectedProducts, List<ProductBean> pantryProducts) throws RecipeApiException {
 
+        // l'api filtra un ingrediente alla volta, quindi mi segno quali miei prodotti usa ogni ricetta
         Map<String, List<ProductBean>> usedByRecipe = new LinkedHashMap<>();
 
         for (ProductBean product : pantryProducts) {
@@ -67,6 +68,7 @@ public class TheMealApiBoundary implements RecipeApiBoundary {
         } catch (IOException e) {
             throw new RecipeApiException("TheMealDB is not reachable", e);
         } catch (InterruptedException e) {
+            // rimetto il segnale di interruzione, altrimenti lo perdo
             Thread.currentThread().interrupt();
             throw new RecipeApiException("The request to TheMealDB was interrupted", e);
         }
@@ -129,12 +131,13 @@ public class TheMealApiBoundary implements RecipeApiBoundary {
                 throw new RecipeApiException("Recipe not found on TheMealDB");
             }
 
+            // la ricerca trova anche nomi simili, prendo solo quello identico
             for (JsonElement element : meals.getAsJsonArray()) {
                 JsonObject meal = element.getAsJsonObject();
                 String name = meal.get("strMeal").getAsString();
                 if (name.equalsIgnoreCase(recipeName)) {
                     String instructions = meal.get("strInstructions").getAsString();
-                    return new RecipeBean(name, new ArrayList<>(), instructions, RecipeSource.API);
+                    return new RecipeBean(name, parseIngredients(meal), instructions, RecipeSource.API);
                 }
             }
             throw new RecipeApiException("Recipe not found on TheMealDB");
@@ -142,5 +145,20 @@ public class TheMealApiBoundary implements RecipeApiBoundary {
             throw new RecipeApiException("Unexpected answer from TheMealDB", e);
         }
     }
+
+    private List<ProductBean> parseIngredients(JsonObject meal) {
+
+        List<ProductBean> ingredients = new ArrayList<>();
+
+        for (int i = 1; i <= 20; i++) {
+            JsonElement field = meal.get("strIngredient" + i);
+            if (field != null && !field.isJsonNull() && !field.getAsString().isBlank()) {
+                ingredients.add(new ProductBean(field.getAsString(), ""));
+            }
+        }
+        return ingredients;
+
+    }
+
 
 }

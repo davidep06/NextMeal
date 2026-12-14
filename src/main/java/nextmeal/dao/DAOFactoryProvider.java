@@ -9,6 +9,7 @@ public class DAOFactoryProvider {
     private DAOFactoryProvider() {
     }
 
+    // con l'holder l'istanza la creo una volta sola, quando serve la prima volta
     private static class Holder {
         private static final DAOFactoryProvider INSTANCE = new DAOFactoryProvider();
     }

@@ -98,6 +98,7 @@ public class SearchRecipeCLI {
             return;
         }
 
+        // richiedo la scelta finché non va bene
         boolean done = false;
         while (!done) {
             List<ProductBean> selectedProducts = askSelection(pantryItems);

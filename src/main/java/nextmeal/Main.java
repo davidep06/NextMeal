@@ -10,6 +10,7 @@ import nextmeal.view.SearchRecipeCLI;
 public class Main {
     public static void main(String[] args) {
 
+        // la modalità la scelgo una volta sola, qui all'avvio
         DAOFactoryProvider.getInstance().initialize(PersistenceMode.DEMO);
         DAOFactory daoFactory = DAOFactoryProvider.getInstance().getDaoFactory();
         TheMealApiBoundary apiBoundary = new TheMealApiBoundary();

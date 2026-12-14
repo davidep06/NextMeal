@@ -20,6 +20,7 @@ public class Product {
         return category;
     }
 
+    //due prodotti sono uguali se hanno lo stesso nome, maiuscole o no
     @Override
     public boolean equals(Object other) {
         if (this == other) {
