@@ -1,15 +1,13 @@
 package nextmeal.dao.demo;
 
-import nextmeal.dao.DAOFactory;
-import nextmeal.dao.PantryItemDAO;
-import nextmeal.dao.ProductDAO;
-import nextmeal.dao.RecipeDAO;
+import nextmeal.dao.*;
 
 public class DemoDAOFactory implements DAOFactory {
 
     private final PantryItemDAO pantryItemDAO;
     private final ProductDAO productDAO;
     private final RecipeDAO recipeDAO;
+    private final UserDAO userDAO;
 
     public DemoDAOFactory() {
 
@@ -17,6 +15,7 @@ public class DemoDAOFactory implements DAOFactory {
         this.productDAO = new DemoProductDAO();
         this.pantryItemDAO = new DemoPantryItemsDAO(this.productDAO);
         this.recipeDAO = new DemoRecipeDAO(this.productDAO);
+        this.userDAO = new DemoUserDAO();
     }
 
     @Override
@@ -32,5 +31,10 @@ public class DemoDAOFactory implements DAOFactory {
     @Override
     public RecipeDAO getRecipeDAO() {
         return recipeDAO;
+    }
+
+    @Override
+    public UserDAO getUserDAO() {
+        return userDAO;
     }
 }
