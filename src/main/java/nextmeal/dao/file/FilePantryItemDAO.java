@@ -11,19 +11,18 @@ import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.time.LocalDate;
+import java.time.format.DateTimeParseException;
 import java.util.ArrayList;
 import java.util.List;
 
 public class FilePantryItemDAO implements PantryItemDAO {
 
     private static final Path FILE = Path.of("data", "pantry.json");
-    private final List<PantryItem> pantryItems;
+    private final List<PantryItem> pantryItems = new ArrayList<>();
 
     public FilePantryItemDAO(ProductDAO productDAO) throws DAOException {
 
         try {
-
-            this.pantryItems = new ArrayList<>();
 
             String json = Files.readString(FILE);
             JsonArray array = JsonParser.parseString(json).getAsJsonArray();
@@ -42,9 +41,9 @@ public class FilePantryItemDAO implements PantryItemDAO {
             }
 
         } catch (IOException e) {
-            throw new DAOException("Cannot read the products file", e);
-        } catch (JsonParseException | IllegalStateException e) {
-            throw new DAOException("The products file is not valid", e);
+            throw new DAOException("Cannot read the pantry file", e);
+        } catch (JsonParseException | IllegalStateException | DateTimeParseException e) {
+            throw new DAOException("The pantry file is not valid", e);
         }
 
     }
