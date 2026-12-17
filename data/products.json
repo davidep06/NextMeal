@@ -1,0 +1,23 @@
+[
+  { "name": "Eggs", "category": "Dairy" },
+  { "name": "Milk", "category": "Dairy" },
+  { "name": "Butter", "category": "Dairy" },
+  { "name": "Parmesan", "category": "Dairy" },
+  { "name": "Pecorino", "category": "Dairy" },
+  { "name": "Mozzarella", "category": "Dairy" },
+  { "name": "Chicken Breast", "category": "Meat" },
+  { "name": "Guanciale", "category": "Meat" },
+  { "name": "Beef", "category": "Meat" },
+  { "name": "Tomato", "category": "Vegetable" },
+  { "name": "Garlic", "category": "Vegetable" },
+  { "name": "Onion", "category": "Vegetable" },
+  { "name": "Potato", "category": "Vegetable" },
+  { "name": "Carrot", "category": "Vegetable" },
+  { "name": "Rice", "category": "Grains" },
+  { "name": "Spaghetti", "category": "Grains" },
+  { "name": "Pasta", "category": "Grains" },
+  { "name": "Flour", "category": "Grains" },
+  { "name": "Black Pepper", "category": "Spices" },
+  { "name": "Salt", "category": "Spices" },
+  { "name": "Olive Oil", "category": "Oils" }
+]

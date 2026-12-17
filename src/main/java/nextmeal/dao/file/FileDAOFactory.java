@@ -8,9 +8,11 @@ public class FileDAOFactory implements DAOFactory {
 
     private final DAOFactory demo = new DemoDAOFactory();
     private final UserDAO userDAO;
+    private final ProductDAO productDAO;
 
     public FileDAOFactory() throws DAOException {
         this.userDAO = new FileUserDAO();
+        this.productDAO = new FileProductDAO();
     }
 
     @Override
@@ -20,7 +22,7 @@ public class FileDAOFactory implements DAOFactory {
 
     @Override
     public ProductDAO getProductDAO() {
-        return demo.getProductDAO();
+        return productDAO;
     }
 
     @Override
