@@ -1,0 +1,8 @@
+[
+  { "product": "Milk", "quantity": 1, "expirationDate": "2026-12-16" },
+  { "product": "Chicken Breast", "quantity": 2, "expirationDate": "2026-12-17" },
+  { "product": "Eggs", "quantity": 6, "expirationDate": "2026-12-19" },
+  { "product": "Tomato", "quantity": 4, "expirationDate": "2026-12-20" },
+  { "product": "Garlic", "quantity": 3, "expirationDate": "2026-12-27" },
+  { "product": "Rice", "quantity": 1, "expirationDate": "2027-01-16" }
+]

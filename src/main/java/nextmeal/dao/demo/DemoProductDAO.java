@@ -24,4 +24,9 @@ public class DemoProductDAO implements ProductDAO {
         }
         return product;
     }
+
+    @Override
+    public Product find(String name) {
+        return products.get(name.toLowerCase(Locale.ROOT));
+    }
 }

@@ -1,0 +1,57 @@
+package nextmeal.dao.file;
+
+import com.google.gson.*;
+import nextmeal.dao.PantryItemDAO;
+import nextmeal.dao.ProductDAO;
+import nextmeal.exception.DAOException;
+import nextmeal.model.PantryItem;
+import nextmeal.model.Product;
+
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.List;
+
+public class FilePantryItemDAO implements PantryItemDAO {
+
+    private static final Path FILE = Path.of("data", "pantry.json");
+    private final List<PantryItem> pantryItems;
+
+    public FilePantryItemDAO(ProductDAO productDAO) throws DAOException {
+
+        try {
+
+            this.pantryItems = new ArrayList<>();
+
+            String json = Files.readString(FILE);
+            JsonArray array = JsonParser.parseString(json).getAsJsonArray();
+            for (JsonElement element : array) {
+                JsonObject pantryItem = element.getAsJsonObject();
+
+                String productName = pantryItem.get("product").getAsString();
+                Product product = productDAO.find(productName);
+                if (product == null) {
+                    throw new DAOException("Unknown product in the pantry file: " + productName);
+                }
+                int quantity = pantryItem.get("quantity").getAsInt();
+
+                LocalDate expirationDate = LocalDate.parse(pantryItem.get("expirationDate").getAsString());
+                pantryItems.add(new PantryItem(product, quantity, expirationDate));
+            }
+
+        } catch (IOException e) {
+            throw new DAOException("Cannot read the products file", e);
+        } catch (JsonParseException | IllegalStateException e) {
+            throw new DAOException("The products file is not valid", e);
+        }
+
+    }
+
+    @Override
+    public List<PantryItem> getPantryItems() {
+        return List.copyOf(pantryItems);
+    }
+
+}
