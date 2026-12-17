@@ -2,6 +2,7 @@ package nextmeal.view;
 
 import nextmeal.bean.UserBean;
 import nextmeal.controller.LoginController;
+import nextmeal.exception.DAOException;
 import nextmeal.exception.InvalidInputException;
 import nextmeal.exception.LoginFailedException;
 
@@ -34,7 +35,7 @@ public class LoginCLI {
             try {
                 controller.login(credentials);
                 return true;
-            } catch (InvalidInputException | LoginFailedException e) {
+            } catch (InvalidInputException | LoginFailedException | DAOException e) {
                 System.out.println(e.getMessage());
             }
         }

@@ -7,6 +7,7 @@ import nextmeal.controller.ViewRecipeDetailsController;
 import nextmeal.dao.DAOFactory;
 import nextmeal.dao.DAOFactoryProvider;
 import nextmeal.dao.PersistenceMode;
+import nextmeal.exception.DAOException;
 import nextmeal.view.LoginCLI;
 import nextmeal.view.MainMenuCLI;
 import nextmeal.view.SearchRecipeCLI;
@@ -18,7 +19,13 @@ public class Main {
     public static void main(String[] args) {
 
         // la modalità la scelgo una volta sola, qui all'avvio
-        DAOFactoryProvider.getInstance().initialize(PersistenceMode.DEMO);
+        try {
+            DAOFactoryProvider.getInstance().initialize(PersistenceMode.FILE);
+        } catch (DAOException e) {
+            System.out.println("Cannot start: " + e.getMessage());
+            return;
+        }
+
         DAOFactory daoFactory = DAOFactoryProvider.getInstance().getDaoFactory();
 
         Scanner scanner = new Scanner(System.in);

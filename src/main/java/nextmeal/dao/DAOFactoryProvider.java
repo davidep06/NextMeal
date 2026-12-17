@@ -1,6 +1,8 @@
 package nextmeal.dao;
 
 import nextmeal.dao.demo.DemoDAOFactory;
+import nextmeal.dao.file.FileDAOFactory;
+import nextmeal.exception.DAOException;
 
 public class DAOFactoryProvider {
 
@@ -18,11 +20,11 @@ public class DAOFactoryProvider {
         return Holder.INSTANCE;
     }
 
-    public void initialize(PersistenceMode mode) {
+    public void initialize(PersistenceMode mode) throws DAOException {
 
         daoFactory = switch (mode) {
             case DEMO -> new DemoDAOFactory();
-            case FULL -> throw new UnsupportedOperationException("Full version not supported yet");
+            case FILE -> new FileDAOFactory();
         };
 
     }
