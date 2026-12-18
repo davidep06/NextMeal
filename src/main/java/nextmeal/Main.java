@@ -20,7 +20,7 @@ public class Main {
 
         // la modalità la scelgo una volta sola, qui all'avvio
         try {
-            DAOFactoryProvider.getInstance().initialize(PersistenceMode.FILE);
+            DAOFactoryProvider.getInstance().initialize(PersistenceMode.DBMS);
         } catch (DAOException e) {
             System.out.println("Cannot start: " + e.getMessage());
             return;

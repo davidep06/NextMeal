@@ -2,5 +2,5 @@ package nextmeal.dao;
 
 public enum PersistenceMode {
 
-    DEMO, FILE;
+    DEMO, FILE, DBMS;
 }

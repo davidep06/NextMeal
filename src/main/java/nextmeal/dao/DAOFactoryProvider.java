@@ -1,5 +1,6 @@
 package nextmeal.dao;
 
+import nextmeal.dao.db.DbDAOFactory;
 import nextmeal.dao.demo.DemoDAOFactory;
 import nextmeal.dao.file.FileDAOFactory;
 import nextmeal.exception.DAOException;
@@ -25,6 +26,7 @@ public class DAOFactoryProvider {
         daoFactory = switch (mode) {
             case DEMO -> new DemoDAOFactory();
             case FILE -> new FileDAOFactory();
+            case DBMS -> new DbDAOFactory();
         };
 
     }
