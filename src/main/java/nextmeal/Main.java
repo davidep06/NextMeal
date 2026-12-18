@@ -8,27 +8,28 @@ import nextmeal.dao.DAOFactory;
 import nextmeal.dao.DAOFactoryProvider;
 import nextmeal.dao.PersistenceMode;
 import nextmeal.exception.DAOException;
-import nextmeal.view.LoginCLI;
-import nextmeal.view.MainMenuCLI;
-import nextmeal.view.SearchRecipeCLI;
-import nextmeal.view.ViewRecipeDetailsCLI;
+import nextmeal.view.*;
 
 import java.util.Scanner;
 
 public class Main {
     public static void main(String[] args) {
 
+        Scanner scanner = new Scanner(System.in);
+        PersistenceMode mode = new PersistenceModeCLI(scanner).choose();
+        if (mode == null) {
+            return;
+        }
+
         // la modalità la scelgo una volta sola, qui all'avvio
         try {
-            DAOFactoryProvider.getInstance().initialize(PersistenceMode.DBMS);
+            DAOFactoryProvider.getInstance().initialize(mode);
         } catch (DAOException e) {
             System.out.println("Cannot start: " + e.getMessage());
             return;
         }
 
         DAOFactory daoFactory = DAOFactoryProvider.getInstance().getDaoFactory();
-
-        Scanner scanner = new Scanner(System.in);
 
         TheMealApiBoundary apiBoundary = new TheMealApiBoundary();
 

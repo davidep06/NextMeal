@@ -1,9 +1,6 @@
 package nextmeal.dao.db;
 
 import nextmeal.dao.*;
-import nextmeal.dao.file.FilePantryItemDAO;
-import nextmeal.dao.file.FileProductDAO;
-import nextmeal.dao.file.FileRecipeDAO;
 import nextmeal.exception.DAOException;
 
 public class DbDAOFactory implements DAOFactory {
@@ -13,12 +10,11 @@ public class DbDAOFactory implements DAOFactory {
     private final PantryItemDAO pantryItemDAO;
     private final RecipeDAO recipeDAO;
 
-    // per ora solo gli utenti sono nel database, gli altri DAO restano su file
     public DbDAOFactory() throws DAOException {
         this.userDAO = new DbUserDAO();
-        this.productDAO = new FileProductDAO();
-        this.pantryItemDAO = new FilePantryItemDAO(productDAO);
-        this.recipeDAO = new FileRecipeDAO(productDAO);
+        this.productDAO = new DbProductDAO();
+        this.pantryItemDAO = new DbPantryItemDAO(productDAO);
+        this.recipeDAO = new DbRecipeDAO(productDAO);
     }
 
     @Override
