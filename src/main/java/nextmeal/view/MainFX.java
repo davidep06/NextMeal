@@ -1,15 +1,14 @@
 package nextmeal.view;
 
 import javafx.application.Application;
-import javafx.fxml.FXMLLoader;
-import javafx.scene.Parent;
-import javafx.scene.Scene;
 import javafx.stage.Stage;
 import nextmeal.controller.LoginController;
 import nextmeal.dao.DAOFactory;
 import nextmeal.dao.DAOFactoryProvider;
 import nextmeal.dao.PersistenceMode;
 import nextmeal.view.javafx.LoginGraphicController;
+import nextmeal.view.javafx.MainMenuGraphicController;
+import nextmeal.view.javafx.SceneNavigator;
 
 public class MainFX extends Application {
 
@@ -19,13 +18,18 @@ public class MainFX extends Application {
         DAOFactoryProvider.getInstance().initialize(PersistenceMode.FILE);   // per ora fisso
         DAOFactory daoFactory = DAOFactoryProvider.getInstance().getDaoFactory();
 
-        FXMLLoader loader = new FXMLLoader(getClass().getResource("/login.fxml"));
-        Parent root = loader.load();
-        LoginGraphicController graphic = loader.getController();
-        graphic.setLoginController(new LoginController(daoFactory.getUserDAO()));
+        SceneNavigator navigator = new SceneNavigator(stage);
+
+        LoginGraphicController login = navigator.show("/login.fxml");
+        login.setLoginController(new LoginController(daoFactory.getUserDAO()));
+        login.setOnSuccess(() -> {
+            MainMenuGraphicController menu = navigator.show("/menu.fxml");
+            menu.setOnSearch(() -> {
+                // qui apriro la pagina della dispensa
+            });
+        });
 
         stage.setTitle("NextMeal");
-        stage.setScene(new Scene(root));
         stage.show();
     }
 }

@@ -17,6 +17,11 @@ public class LoginGraphicController {
     @FXML private Label errorLabel;
 
     private LoginController loginController;
+    private Runnable onSuccess;
+
+    public void setOnSuccess(Runnable onSuccess) {
+        this.onSuccess = onSuccess;
+    }
 
     public void setLoginController(LoginController loginController) {
         this.loginController = loginController;
@@ -26,7 +31,7 @@ public class LoginGraphicController {
     private void onLoginClick() {
         try {
             loginController.login(new UserBean(usernameField.getText(), passwordField.getText()));
-            errorLabel.setText("Login ok");
+            onSuccess.run();
         } catch (InvalidInputException | LoginFailedException | DAOException e) {
             errorLabel.setText(e.getMessage());
         }
