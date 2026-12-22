@@ -8,7 +8,7 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<VBox alignment="CENTER" prefHeight="300.0" prefWidth="600.0" style="-fx-background-image: url(&quot;/login-back-food.jpg&quot;); -fx-background-size: cover; -fx-background-position: center;" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="nextmeal.view.javafx.LoginGraphicController">
+<VBox alignment="CENTER" prefHeight="500.0" prefWidth="600.0" style="-fx-background-image: url(&quot;/login-back-food.jpg&quot;); -fx-background-size: cover; -fx-background-position: center;" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="nextmeal.view.javafx.LoginGraphicController">
    <children>
       <VBox alignment="TOP_CENTER" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" spacing="10.0" style="-fx-background-radius: 16; -fx-background-color: rgba(255,255,255,0.88); -fx-padding: 25;">
          <children>
@@ -34,10 +34,13 @@
                </VBox.margin>
             </TextField>
             <PasswordField fx:id="passwordField" maxWidth="200.0" promptText="Password" />
-            <Button mnemonicParsing="false" onAction="#onLoginClick" text="Enter">
+            <Button mnemonicParsing="false" onAction="#onLoginClick" style="-fx-background-color: #0B7A0B; -fx-font-weight: bold; -fx-font-size: 15;" text="Enter" textFill="WHITE">
                <VBox.margin>
-                  <Insets />
+                  <Insets top="20.0" />
                </VBox.margin>
+               <font>
+                  <Font size="15.0" />
+               </font>
             </Button>
             <Label fx:id="errorLabel" style="-fx-text-fill: #C62828;">
                <VBox.margin>
