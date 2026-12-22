@@ -1,4 +1,4 @@
-package nextmeal.view;
+package nextmeal.view.cli;
 
 import nextmeal.bean.PantryItemBean;
 import nextmeal.bean.ProductBean;

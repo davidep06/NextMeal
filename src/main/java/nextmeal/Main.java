@@ -8,7 +8,7 @@ import nextmeal.dao.DAOFactory;
 import nextmeal.dao.DAOFactoryProvider;
 import nextmeal.dao.PersistenceMode;
 import nextmeal.exception.DAOException;
-import nextmeal.view.*;
+import nextmeal.view.cli.*;
 
 import java.util.Scanner;
 

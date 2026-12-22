@@ -1,4 +1,4 @@
-package nextmeal.view;
+package nextmeal.view.cli;
 
 import nextmeal.bean.UserBean;
 import nextmeal.controller.LoginController;

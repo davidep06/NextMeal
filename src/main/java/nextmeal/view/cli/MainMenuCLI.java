@@ -1,4 +1,4 @@
-package nextmeal.view;
+package nextmeal.view.cli;
 
 import java.util.Scanner;
 
