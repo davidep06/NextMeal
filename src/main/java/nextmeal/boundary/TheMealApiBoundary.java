@@ -117,7 +117,8 @@ public class TheMealApiBoundary implements RecipeApiBoundary {
     @Override
     public RecipeBean getRecipeDetails(String recipeName) throws RecipeApiException {
 
-        String encodedName = URLEncoder.encode(recipeName, StandardCharsets.UTF_8);
+        String searchTerm = recipeName.split("&")[0].trim();
+        String encodedName = URLEncoder.encode(searchTerm, StandardCharsets.UTF_8);
         String body = sendRequest(BASE_URL + "search.php?s=" + encodedName);
         return parseRecipeDetails(body, recipeName);
 

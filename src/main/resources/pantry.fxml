@@ -12,7 +12,7 @@
    <children>
       <VBox alignment="TOP_CENTER" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" spacing="10.0" style="-fx-background-radius: 16; -fx-background-color: rgba(255,255,255,0.88); -fx-padding: 25;">
          <children>
-            <Label alignment="CENTER" graphicTextGap="15.0" text="Your Pantry">
+            <Label alignment="CENTER" graphicTextGap="15.0" style="-fx-text-fill: #0B7A0B;" text="Your Pantry">
                <font>
                   <Font name="Berlin Sans FB Demi Bold" size="38.0" />
                </font>
@@ -33,7 +33,7 @@
                <font>
                   <Font size="15.0" />
                </font></Button>
-            <Hyperlink onAction="#onBackClick" style="-fx-text-fill: #2B2B2B; -fx-font-weight: bold; -fx-border-color: trasparent;" text="Back" />
+            <Hyperlink onAction="#onBackClick" style="-fx-text-fill: #2B2B2B; -fx-font-weight: bold; -fx-border-color: transparent;" text="Back" />
          </children>
       </VBox>
    </children>
