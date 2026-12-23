@@ -22,7 +22,7 @@
             </Label>
             <Label alignment="CENTER" text="Sign in">
                <font>
-                  <Font name="Arial Rounded MT Bold" size="18.0" />
+                  <Font name="System Bold" size="18.0" />
                </font>
                <padding>
                   <Insets bottom="5.0" />

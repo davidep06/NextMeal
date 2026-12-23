@@ -1,5 +1,6 @@
 package nextmeal;
 
+import javafx.application.Application;
 import nextmeal.boundary.TheMealApiBoundary;
 import nextmeal.controller.LoginController;
 import nextmeal.controller.SearchRecipeController;
@@ -8,12 +9,23 @@ import nextmeal.dao.DAOFactory;
 import nextmeal.dao.DAOFactoryProvider;
 import nextmeal.dao.PersistenceMode;
 import nextmeal.exception.DAOException;
+import nextmeal.view.MainFX;
 import nextmeal.view.cli.*;
 
 import java.util.Scanner;
 
 public class Main {
+
     public static void main(String[] args) {
+
+        if (args.length > 0 && args[0].equalsIgnoreCase("cli")) {
+            runCli();
+        } else {
+            Application.launch(MainFX.class, args);
+        }
+    }
+
+    private static void runCli() {
 
         Scanner scanner = new Scanner(System.in);
         PersistenceMode mode = new PersistenceModeCLI(scanner).choose();
@@ -48,4 +60,5 @@ public class Main {
         }
 
     }
+
 }

@@ -11,6 +11,7 @@ import nextmeal.controller.ViewRecipeDetailsController;
 import nextmeal.dao.DAOFactory;
 import nextmeal.dao.DAOFactoryProvider;
 import nextmeal.dao.PersistenceMode;
+import nextmeal.exception.DAOException;
 import nextmeal.view.javafx.*;
 
 public class MainFX extends Application {
@@ -22,21 +23,35 @@ public class MainFX extends Application {
     @Override
     public void start(Stage stage) throws Exception {
 
-        DAOFactoryProvider.getInstance().initialize(PersistenceMode.FILE);   // per ora fisso
-        DAOFactory daoFactory = DAOFactoryProvider.getInstance().getDaoFactory();
-
         navigator = new SceneNavigator(stage);
-        searchController = new SearchRecipeController(new TheMealApiBoundary(), daoFactory.getRecipeDAO(),
-                daoFactory.getProductDAO(), daoFactory.getPantryItemDAO());
+        showStart();
+        stage.setTitle("NextMeal");
+        stage.show();
 
-        detailsController = new ViewRecipeDetailsController(new TheMealApiBoundary());
+    }
+
+    private void showStart() {
+        StartGraphicController startPage = navigator.show("/start.fxml");
+        startPage.setOnChoose(mode -> {
+            try {
+                DAOFactoryProvider.getInstance().initialize(mode);
+                showLogin();
+            } catch (DAOException e) {
+                startPage.showError(e.getMessage());
+            }
+        });
+    }
+
+    private void showLogin() {
+        DAOFactory daoFactory = DAOFactoryProvider.getInstance().getDaoFactory();
+        TheMealApiBoundary apiBoundary = new TheMealApiBoundary();
+        searchController = new SearchRecipeController(apiBoundary, daoFactory.getRecipeDAO(),
+                daoFactory.getProductDAO(), daoFactory.getPantryItemDAO());
+        detailsController = new ViewRecipeDetailsController(apiBoundary);
 
         LoginGraphicController login = navigator.show("/login.fxml");
         login.setLoginController(new LoginController(daoFactory.getUserDAO()));
         login.setOnSuccess(this::showMenu);
-
-        stage.setTitle("NextMeal");
-        stage.show();
     }
 
     private void showMenu() {

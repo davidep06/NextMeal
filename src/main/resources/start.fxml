@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Hyperlink?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.RadioButton?>
+<?import javafx.scene.control.ToggleGroup?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<VBox alignment="CENTER" prefHeight="500.0" prefWidth="600.0" style="-fx-background-image: url(&quot;/login-back-food.jpg&quot;); -fx-background-size: cover; -fx-background-position: center;" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="nextmeal.view.javafx.StartGraphicController">
+   <children>
+      <VBox alignment="TOP_CENTER" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefWidth="300.0" spacing="10.0" style="-fx-background-radius: 16; -fx-background-color: rgba(255,255,255,0.88); -fx-padding: 25;">
+         <children>
+            <Label alignment="CENTER" graphicTextGap="15.0" style="-fx-text-fill: #0B7A0B;" text="NextMeal">
+               <font>
+                  <Font name="Berlin Sans FB Demi Bold" size="38.0" />
+               </font>
+               <padding>
+                  <Insets bottom="5.0" />
+               </padding>
+               <VBox.margin>
+                  <Insets bottom="20.0" />
+               </VBox.margin>
+            </Label>
+            <Label text="Choose the version">
+               <padding>
+                  <Insets bottom="10.0" />
+               </padding>
+               <font>
+                  <Font name="System Bold" size="18.0" />
+               </font>
+            </Label>
+            <VBox spacing="10.0">
+               <children>
+                  <RadioButton fx:id="demoButton" mnemonicParsing="false" selected="true" text="Demo">
+                     <font>
+                        <Font size="15.0" />
+                     </font>
+                     <toggleGroup>
+                        <ToggleGroup fx:id="modeGroup" />
+                     </toggleGroup>
+                  </RadioButton>
+                  <RadioButton fx:id="fileButton" mnemonicParsing="false" text="File" toggleGroup="$modeGroup">
+                     <font>
+                        <Font size="15.0" />
+                     </font>
+                  </RadioButton>
+                  <RadioButton fx:id="databaseButton" mnemonicParsing="false" text="Database" toggleGroup="$modeGroup">
+                     <font>
+                        <Font size="15.0" />
+                     </font>
+                  </RadioButton>
+               </children>
+               <padding>
+                  <Insets bottom="20.0" left="50.0" />
+               </padding>
+            </VBox>
+            <Button mnemonicParsing="false" onAction="#onEnterClick" style="-fx-background-color: #0B7A0B; -fx-font-weight: bold; -fx-font-size: 15;" text="Enter" textFill="WHITE">
+               <font>
+                  <Font size="15.0" />
+               </font>
+            </Button>
+            <Label fx:id="errorLabel" style="-fx-text-fill: red;" />
+            <Hyperlink onAction="#onExitClick" style="-fx-text-fill: #2B2B2B; -fx-font-weight: bold; -fx-border-color: transparent;" text="Exit" />
+         </children>
+      </VBox>
+   </children>
+</VBox>
