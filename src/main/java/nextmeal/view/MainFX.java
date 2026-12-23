@@ -2,16 +2,14 @@ package nextmeal.view;
 
 import javafx.application.Application;
 import javafx.stage.Stage;
+import nextmeal.bean.SearchResultBean;
 import nextmeal.boundary.TheMealApiBoundary;
 import nextmeal.controller.LoginController;
 import nextmeal.controller.SearchRecipeController;
 import nextmeal.dao.DAOFactory;
 import nextmeal.dao.DAOFactoryProvider;
 import nextmeal.dao.PersistenceMode;
-import nextmeal.view.javafx.LoginGraphicController;
-import nextmeal.view.javafx.MainMenuGraphicController;
-import nextmeal.view.javafx.PantryGraphicController;
-import nextmeal.view.javafx.SceneNavigator;
+import nextmeal.view.javafx.*;
 
 public class MainFX extends Application {
 
@@ -46,7 +44,17 @@ public class MainFX extends Application {
         pantry.setSearchController(searchController);
         pantry.setOnBack(this::showMenu);
         pantry.setOnResults(result -> {
-            // qui apriro l'elenco delle ricette
+            pantry.setOnResults(this::showRecipes);
         });
     }
+
+    private void showRecipes(SearchResultBean result) {
+        RecipesGraphicController recipes = navigator.show("/recipes.fxml");
+        recipes.setResult(result);
+        recipes.setOnBack(this::showPantry);
+        recipes.setOnSelect(recipe -> {
+            // qui apriro il dettaglio della ricetta
+        });
+    }
+
 }

@@ -29,7 +29,7 @@
                   <Insets bottom="80.0" />
                </VBox.margin>
             </Hyperlink>
-            <Hyperlink onAction="#onExitClick" style="-fx-text-fill: #2B2B2B; -fx-font-weight: bold;" text="Exit" />
+            <Hyperlink onAction="#onExitClick" style="-fx-text-fill: #2B2B2B; -fx-font-weight: bold; -fx-border-color: transparent;" text="Exit" />
          </children>
       </VBox>
    </children>

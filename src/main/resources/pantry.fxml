@@ -33,7 +33,7 @@
                <font>
                   <Font size="15.0" />
                </font></Button>
-            <Hyperlink onAction="#onBackClick" style="-fx-text-fill: #2B2B2B; -fx-font-weight: bold;" text="Back" />
+            <Hyperlink onAction="#onBackClick" style="-fx-text-fill: #2B2B2B; -fx-font-weight: bold; -fx-border-color: trasparent;" text="Back" />
          </children>
       </VBox>
    </children>
