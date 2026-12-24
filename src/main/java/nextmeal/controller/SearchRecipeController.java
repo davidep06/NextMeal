@@ -20,7 +20,6 @@ import java.util.List;
 
 public class SearchRecipeController {
 
-    private static final int EXPIRING_DAYS = 3;
     private final RecipeApiBoundary apiBoundary;
     private final RecipeDAO recipeDAO;
     private final ProductDAO productDAO;
@@ -33,23 +32,11 @@ public class SearchRecipeController {
         this.pantryItemDAO = pantryItemDAO;
     }
 
-    private ProductBean toBean(Product product) {
-
-        return new ProductBean(product.getName(), product.getCategory());
-    }
-
-    private PantryItemBean toBean(PantryItem item) {
-
-        ProductBean product = toBean(item.getProduct());
-
-        return new PantryItemBean(product, item.getQuantity(), item.getExpirationDate(), item.daysUntilExpiration(), item.isExpiringWithin(EXPIRING_DAYS));
-    }
-
     private RecipeBean toBean(Recipe recipe) {
 
         List<ProductBean> products = new ArrayList<>();
         for (Product product : recipe.getProducts()) {
-            products.add(toBean(product));
+            products.add(BeanConverter.toBean(product));
         }
 
         return new RecipeBean(recipe.getName(), products, recipe.getInstructions(), recipe.getSource());
@@ -77,11 +64,11 @@ public class SearchRecipeController {
         return available;
     }
 
-    public List<PantryItemBean> getAvailablePantryItems() {
+    public List<PantryItemBean> getAvailableBeanPantryItems() {
 
         List<PantryItemBean> beans = new ArrayList<>();
         for (PantryItem item : getAvailableItems()) {
-            beans.add(toBean(item));
+            beans.add(BeanConverter.toBean(item));
         }
         beans.sort(Comparator.comparing(PantryItemBean::getExpirationDate));
         return beans;
@@ -96,7 +83,7 @@ public class SearchRecipeController {
 
         for (PantryItem item : availableItems) {
             availableProducts.add(item.getProduct());
-            if (item.isExpiringWithin(EXPIRING_DAYS)) {
+            if (item.isExpiringWithin(BeanConverter.EXPIRING_DAYS)) {
                 expiringProducts.add(item.getProduct());
             }
         }
@@ -133,7 +120,7 @@ public class SearchRecipeController {
 
         List<ProductBean> pantryProducts = new ArrayList<>();
         for (PantryItem item : available) {
-            pantryProducts.add(toBean(item.getProduct()));
+            pantryProducts.add(BeanConverter.toBean(item.getProduct()));
         }
 
         boolean apiAvailable = true;

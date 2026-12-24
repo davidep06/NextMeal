@@ -48,4 +48,37 @@ public class DbPantryItemDAO implements PantryItemDAO {
         return List.copyOf(pantryItems);
     }
 
+    @Override
+    public void save(PantryItem item) throws DAOException {
+
+        delete(item.getProduct());
+        String query = "INSERT INTO pantry_items (product_name, quantity, expiration_date) VALUES (?, ?, ?)";
+
+        try (PreparedStatement stm = DbConnection.getInstance().getConnection().prepareStatement(query)) {
+            stm.setString(1, item.getProduct().getName());
+            stm.setInt(2, item.getQuantity());
+            stm.setObject(3, item.getExpirationDate());
+            stm.executeUpdate();
+        } catch (SQLException e) {
+            throw new DAOException("Cannot save the pantry item in the database", e);
+        }
+        pantryItems.add(item);
+
+    }
+
+    @Override
+    public void delete(Product product) throws DAOException {
+
+        String query = "DELETE FROM pantry_items WHERE product_name = ?";
+
+        try (PreparedStatement stm = DbConnection.getInstance().getConnection().prepareStatement(query)) {
+            stm.setString(1, product.getName());
+            stm.executeUpdate();
+        } catch (SQLException e) {
+            throw new DAOException("Cannot delete the pantry item from the database", e);
+        }
+        pantryItems.removeIf(item -> item.getProduct().equals(product));
+
+    }
+
 }

@@ -138,7 +138,7 @@ public class SearchRecipeCLI {
 
     public void run() {
 
-        List<PantryItemBean> pantryItems = controller.getAvailablePantryItems();
+        List<PantryItemBean> pantryItems = controller.getAvailableBeanPantryItems();
         if (pantryItems.isEmpty()) {
             System.out.println("Pantry is empty!");
             return;

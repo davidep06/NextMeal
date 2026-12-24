@@ -48,9 +48,38 @@ public class FilePantryItemDAO implements PantryItemDAO {
 
     }
 
+    private void write() throws DAOException {
+        JsonArray array = new JsonArray();
+        for (PantryItem item : pantryItems) {
+            JsonObject object = new JsonObject();
+            object.addProperty("product", item.getProduct().getName());
+            object.addProperty("quantity", item.getQuantity());
+            object.addProperty("expirationDate", item.getExpirationDate().toString());
+            array.add(object);
+        }
+        try {
+            Files.writeString(FILE, new GsonBuilder().setPrettyPrinting().create().toJson(array));
+        } catch (IOException e) {
+            throw new DAOException("Cannot write the pantry file", e);
+        }
+    }
+
     @Override
     public List<PantryItem> getPantryItems() {
         return List.copyOf(pantryItems);
+    }
+
+    @Override
+    public void save(PantryItem item) throws DAOException {
+        pantryItems.removeIf(old -> old.getProduct().equals(item.getProduct()));
+        pantryItems.add(item);
+        write();
+    }
+
+    @Override
+    public void delete(Product product) throws DAOException {
+        pantryItems.removeIf(item -> item.getProduct().equals(product));
+        write();
     }
 
 }

@@ -6,6 +6,7 @@ import nextmeal.model.Product;
 import java.util.HashMap;
 import java.util.Locale;
 import java.util.Map;
+import java.util.List;
 
 public class DemoProductDAO implements ProductDAO {
 
@@ -29,4 +30,9 @@ public class DemoProductDAO implements ProductDAO {
     public Product find(String name) {
         return products.get(name.toLowerCase(Locale.ROOT));
     }
+    @Override
+    public List<Product> findAll() {
+        return List.copyOf(products.values());
+    }
+
 }

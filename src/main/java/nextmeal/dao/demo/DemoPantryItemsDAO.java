@@ -3,6 +3,7 @@ package nextmeal.dao.demo;
 import nextmeal.dao.PantryItemDAO;
 import nextmeal.dao.ProductDAO;
 import nextmeal.model.PantryItem;
+import nextmeal.model.Product;
 
 import java.time.LocalDate;
 import java.util.ArrayList;
@@ -32,5 +33,16 @@ public class DemoPantryItemsDAO implements PantryItemDAO {
     @Override
     public List<PantryItem> getPantryItems() {
         return List.copyOf(pantryItems);
+    }
+
+    @Override
+    public void save(PantryItem item) {
+        delete(item.getProduct());
+        pantryItems.add(item);
+    }
+
+    @Override
+    public void delete(Product product) {
+        pantryItems.removeIf(item -> item.getProduct().equals(product));
     }
 }

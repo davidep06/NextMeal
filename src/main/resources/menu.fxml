@@ -26,7 +26,20 @@
                   <Font name="Arial Rounded MT Bold" size="15.0" />
                </font>
                <VBox.margin>
-                  <Insets bottom="80.0" />
+                  <Insets />
+               </VBox.margin>
+            </Hyperlink>
+            <Hyperlink layoutX="75.0" layoutY="114.0" onAction="#onPantryClick" style="-fx-text-fill: #2B2B2B; -fx-border-color: transparent; -fx-font-weight: bold; -fx-font-size: 15;" text="Manage Pantry">
+               <font>
+                  <Font name="Arial Rounded MT Bold" size="15.0" />
+               </font>
+            </Hyperlink>
+            <Hyperlink layoutX="74.0" layoutY="152.0" onAction="#onViewPantryClick" style="-fx-text-fill: #2B2B2B; -fx-border-color: transparent; -fx-font-weight: bold; -fx-font-size: 15;" text="View Pantry">
+               <font>
+                  <Font name="Arial Rounded MT Bold" size="15.0" />
+               </font>
+               <VBox.margin>
+                  <Insets bottom="60.0" />
                </VBox.margin>
             </Hyperlink>
             <Hyperlink onAction="#onExitClick" style="-fx-text-fill: #2B2B2B; -fx-font-weight: bold; -fx-border-color: transparent;" text="Exit" />

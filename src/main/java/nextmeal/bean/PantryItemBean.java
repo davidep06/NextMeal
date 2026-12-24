@@ -18,6 +18,12 @@ public class PantryItemBean {
         this.expiringSoon = expiringSoon;
     }
 
+    public PantryItemBean(ProductBean product, int quantity, LocalDate expirationDate) {
+        this.product = product;
+        this.quantity = quantity;
+        this.expirationDate = expirationDate;
+    }
+
     public ProductBean getProduct() {
         return product;
     }

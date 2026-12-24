@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Hyperlink?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<VBox alignment="CENTER" prefHeight="500.0" prefWidth="600.0" style="-fx-background-image: url(&quot;/login-back-food.jpg&quot;); -fx-background-size: cover; -fx-background-position: center;" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="nextmeal.view.javafx.PantryListGraphicController">
+   <children>
+      <VBox alignment="TOP_CENTER" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" spacing="10.0" style="-fx-background-radius: 16; -fx-background-color: rgba(255,255,255,0.88); -fx-padding: 25;">
+         <children>
+            <Label alignment="CENTER" graphicTextGap="15.0" style="-fx-text-fill: #0B7A0B;" text="Your Pantry">
+               <font>
+                  <Font name="Berlin Sans FB Demi Bold" size="38.0" />
+               </font>
+               <padding>
+                  <Insets bottom="15.0" />
+               </padding>
+               <VBox.margin>
+                  <Insets />
+               </VBox.margin>
+            </Label>
+            <ScrollPane fitToWidth="true" hbarPolicy="NEVER" prefHeight="250.0" prefWidth="320.0" style="-fx-background-color: transparent; -fx-background: white;">
+               <content>
+                  <VBox fx:id="itemsBox" prefHeight="250.0" prefWidth="318.0" />
+               </content>
+            </ScrollPane>
+            <Label fx:id="messageLabel" textFill="RED" />
+            <Hyperlink onAction="#onBackClick" style="-fx-text-fill: #2B2B2B; -fx-font-weight: bold; -fx-border-color: transparent;" text="Back" />
+         </children>
+      </VBox>
+   </children>
+</VBox>

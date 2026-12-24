@@ -27,7 +27,7 @@ public class PantryGraphicController {
 
     public void setSearchController(SearchRecipeController searchController) {
         this.searchController = searchController;
-        for (PantryItemBean item : searchController.getAvailablePantryItems()) {
+        for (PantryItemBean item : searchController.getAvailableBeanPantryItems()) {
             String text = item.getProduct().getName()
                         + "  x" + item.getQuantity()
                         + "  -  " + item.getDaysUntilExpiration()
